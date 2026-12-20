@@ -376,16 +376,22 @@ function beginReveal() {
   }, reducedMotion ? 0 : 650);
 }
 
-function bloomAtPointer() {
+const isTouch = window.matchMedia("(pointer: coarse)").matches;
+if (isTouch) document.querySelector(".garden-note span:nth-child(2)").textContent = "tap anywhere to begin";
+
+function bloomAtPointer(event) {
   if (state !== "garden") return;
+  if (event.target.closest("button, input, .letter, .finale, .gate")) return;
+  // On phones a tap has no earlier pointermove, so read the position from the tap itself
+  pointer.set((event.clientX / window.innerWidth) * 2 - 1, -(event.clientY / window.innerHeight) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
-  if (raycaster.intersectObjects(clickTargets, false).length) beginReveal();
+  if (isTouch || raycaster.intersectObjects(clickTargets, false).length) beginReveal();
 }
 
 const song = document.querySelector("#song");
 let songFade = null;
 // عدّل هنا: وقت بداية الأغنية = الدقيقة * 60 + الثواني (مثال: 1:30 يبقى 1 * 60 + 30)
-const SONG_START = 0 * 60 + 55;
+const SONG_START = 0 * 60 + 0;
 
 function seekSong() {
   if (song.readyState >= 1) song.currentTime = SONG_START;
