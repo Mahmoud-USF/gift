@@ -393,6 +393,7 @@ let songFade = null;
 // عدّل هنا: وقت بداية الأغنية = الدقيقة * 60 + الثواني (مثال: 1:30 يبقى 1 * 60 + 30)
 const SONG_START = 0 * 60 + 0;
 
+
 function seekSong() {
   if (song.readyState >= 1) song.currentTime = SONG_START;
   else song.addEventListener("loadedmetadata", () => { song.currentTime = SONG_START; }, { once: true });
